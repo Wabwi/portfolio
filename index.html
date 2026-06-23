@@ -1,0 +1,1397 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio of Ibrahim Wabwire Hamisi, a full stack web developer in Nairobi building Laravel, PHP, JavaScript, jQuery, React, MySQL, and REST API solutions."
+    />
+    <meta
+      name="keywords"
+      content="Ibrahim Wabwire Hamisi, Ibrahim Hamisi, Wabwi, full stack developer Kenya, Laravel developer, PHP developer, JavaScript developer, Nairobi web developer"
+    />
+    <meta name="author" content="Ibrahim Wabwire Hamisi" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://wabwi.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://wabwi.com/" />
+    <meta property="og:title" content="Ibrahim Wabwire Hamisi | Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="Full stack developer portfolio for Laravel, PHP, JavaScript, jQuery, React, MySQL, and API-driven web applications."
+    />
+    <meta property="og:image" content="https://wabwi.com/imgs/20240405_104720.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ibrahim Wabwire Hamisi | Full Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="Full stack developer in Nairobi specializing in Laravel, PHP, JavaScript, jQuery, React, MySQL, and REST APIs."
+    />
+    <meta name="twitter:image" content="https://wabwi.com/imgs/20240405_104720.webp" />
+    <title>Ibrahim Wabwire Hamisi | Full Stack Developer</title>
+    <link rel="icon" href="./imgs/20240405_104720.webp" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ibrahim Wabwire Hamisi",
+        "url": "https://wabwi.com/",
+        "image": "https://wabwi.com/imgs/20240405_104720.webp",
+        "jobTitle": "Full Stack Web Developer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Nairobi",
+          "addressCountry": "KE"
+        },
+        "email": "mailto:wabwiibraim@gmail.com",
+        "telephone": "+254799175569",
+        "sameAs": [
+          "https://github.com/Wabwi",
+          "https://www.linkedin.com/in/wabwi"
+        ],
+        "knowsAbout": [
+          "Laravel",
+          "PHP",
+          "JavaScript",
+          "jQuery",
+          "ReactJS",
+          "MySQL",
+          "REST APIs",
+          "Responsive Web Design"
+        ]
+      }
+    </script>
+    <style>
+      :root {
+        --bg-color: #1e1e1e;
+        --text-color: #d4d4d4;
+        --accent-color: #569cd6;
+        --secondary-color: #4ec9b0;
+        --comment-color: #608b4e;
+        --number-color: #b5cea8;
+        --string-color: #ce9178;
+        --keyword-color: #c586c0;
+        --function-color: #dcdcaa;
+        --line-number-color: #858585;
+        --tab-bg: #252526;
+        --tab-active-bg: #1e1e1e;
+        --border-color: #444444;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Consolas", "Courier New", monospace;
+      }
+
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        line-height: 1.6;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      .ide-header {
+        background-color: #252526;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 5px 15px;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .ide-header .file-name {
+        color: #cccccc;
+        font-size: 12px;
+      }
+
+      .ide-header .controls {
+        display: flex;
+        gap: 15px;
+      }
+
+      .ide-header .controls span {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        display: inline-block;
+        cursor: pointer;
+      }
+
+      .ide-header .controls .close {
+        background-color: #ff5f56;
+      }
+
+      .ide-header .controls .minimize {
+        background-color: #ffbd2e;
+      }
+
+      .ide-header .controls .maximize {
+        background-color: #27c93f;
+      }
+
+      .ide-tabs {
+        display: flex;
+        background-color: var(--tab-bg);
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .ide-tab {
+        padding: 8px 15px;
+        font-size: 14px;
+        border-right: 1px solid var(--border-color);
+        cursor: pointer;
+      }
+
+      .ide-tab.active {
+        background-color: var(--tab-active-bg);
+        border-bottom: 2px solid var(--accent-color);
+      }
+
+      .ide-sidebar {
+        width: 50px;
+        background-color: #333333;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 15px;
+      }
+
+      .icon-btn {
+        width: 30px;
+        height: 30px;
+        margin-bottom: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #858585;
+        cursor: pointer;
+        transition: color 0.3s;
+      }
+
+      .icon-btn:hover {
+        color: var(--text-color);
+      }
+
+      .main-container {
+        display: flex;
+        flex: 1;
+      }
+
+      .code-container {
+        flex: 1;
+        display: flex;
+      }
+
+      .line-numbers {
+        background-color: var(--bg-color);
+        color: var(--line-number-color);
+        text-align: right;
+        padding: 15px 10px;
+        border-right: 1px solid var(--border-color);
+        user-select: none;
+      }
+
+      .code-content {
+        flex: 1;
+        padding: 15px;
+        overflow-y: auto;
+      }
+
+      .status-bar {
+        display: flex;
+        justify-content: space-between;
+        padding: 5px 15px;
+        background-color: #007acc;
+        color: white;
+        font-size: 12px;
+      }
+
+      /* Specific code styling */
+      .keyword {
+        color: var(--keyword-color);
+      }
+
+      .function {
+        color: var(--function-color);
+      }
+
+      .string {
+        color: var(--string-color);
+      }
+
+      .number {
+        color: var(--number-color);
+      }
+
+      .comment {
+        color: var(--comment-color);
+        font-style: italic;
+      }
+
+      .variable {
+        color: var(--accent-color);
+      }
+
+      .code-line {
+        display: block;
+        margin-bottom: 3px;
+      }
+
+      /* Section styling */
+      .section {
+        margin-bottom: 30px;
+        position: relative;
+      }
+
+      .section-title {
+        position: relative;
+        margin-bottom: 20px;
+        color: var(--accent-color);
+      }
+
+      .skills-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 15px;
+      }
+
+      .skill-tag {
+        background-color: #2d2d2d;
+        color: var(--secondary-color);
+        padding: 5px 10px;
+        border-radius: 4px;
+        border: 1px solid var(--secondary-color);
+        transition: all 0.3s;
+      }
+
+      .skill-tag:hover {
+        background-color: var(--secondary-color);
+        color: #2d2d2d;
+        transform: translateY(-3px);
+      }
+
+      .profile-img {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        border: 3px solid var(--accent-color);
+        object-fit: cover;
+        animation: pulse 4s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(86, 156, 214, 0.7);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(86, 156, 214, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(86, 156, 214, 0);
+        }
+      }
+
+      .intro-container {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+        flex-wrap: wrap;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .social-icon {
+        font-size: 24px;
+        color: var(--text-color);
+        transition:
+          color 0.3s,
+          transform 0.3s;
+      }
+
+      .social-icon:hover {
+        color: var(--accent-color);
+        transform: translateY(-3px);
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        margin-right: 10px;
+        margin-top: 15px;
+        background-color: var(--accent-color);
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+      }
+
+      .btn:hover {
+        background-color: #4a85c9;
+        transform: translateY(-3px);
+      }
+
+      .btn.secondary {
+        background-color: var(--secondary-color);
+      }
+
+      .btn.secondary:hover {
+        background-color: #3ea090;
+      }
+
+      .btn.is-loading {
+        opacity: 0.8;
+        pointer-events: none;
+      }
+
+      .download-icon {
+        margin-right: 8px;
+      }
+
+      .btn.downloading .download-icon {
+        animation: download-bounce 0.75s ease-in-out infinite;
+      }
+
+      @keyframes download-bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(4px);
+        }
+      }
+
+      .form-status {
+        display: none;
+        margin-top: 15px;
+        padding: 10px;
+        border-radius: 4px;
+        border: 1px solid var(--border-color);
+      }
+
+      .form-status.success {
+        display: block;
+        color: var(--secondary-color);
+        border-color: var(--secondary-color);
+      }
+
+      .form-status.error {
+        display: block;
+        color: #ff8a80;
+        border-color: #ff8a80;
+      }
+
+      .message-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        background-color: rgba(0, 0, 0, 0.65);
+      }
+
+      .message-modal.is-open {
+        display: flex;
+      }
+
+      .message-modal-dialog {
+        width: min(420px, 100%);
+        padding: 24px;
+        border-radius: 6px;
+        border: 1px solid var(--border-color);
+        background-color: #252526;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+        text-align: center;
+      }
+
+      .message-modal-icon {
+        width: 48px;
+        height: 48px;
+        margin: 0 auto 15px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+      }
+
+      .message-modal.success .message-modal-icon {
+        color: #1e1e1e;
+        background-color: var(--secondary-color);
+      }
+
+      .message-modal.error .message-modal-icon {
+        color: #1e1e1e;
+        background-color: #ff8a80;
+      }
+
+      .message-modal-title {
+        color: var(--function-color);
+        margin-bottom: 10px;
+      }
+
+      .message-modal-text {
+        color: var(--text-color);
+      }
+
+      .message-modal-close {
+        margin-top: 20px;
+      }
+
+      /* Content sections */
+      .content-section {
+        display: none;
+      }
+
+      .content-section.active {
+        display: block;
+      }
+
+      /* About section */
+      .about-content {
+        margin-top: 20px;
+      }
+
+      /* Projects section */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+      }
+
+      .project-card {
+        background-color: #2d2d2d;
+        border-radius: 5px;
+        padding: 15px;
+        border-left: 3px solid var(--accent-color);
+      }
+
+      .project-card h3 {
+        color: var(--secondary-color);
+        margin-bottom: 10px;
+      }
+
+      /* Contact section */
+      .contact-form {
+        margin-top: 20px;
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 10px;
+        background-color: #2d2d2d;
+        border: 1px solid var(--border-color);
+        color: var(--text-color);
+        border-radius: 4px;
+      }
+
+      textarea.form-control {
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      /* Media Queries */
+      @media (max-width: 768px) {
+        .main-container {
+          flex-direction: column;
+        }
+
+        .ide-sidebar {
+          width: 100%;
+          height: 50px;
+          flex-direction: row;
+          justify-content: center;
+          padding-top: 0;
+        }
+
+        .icon-btn {
+          margin: 0 10px;
+        }
+
+        .intro-container {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .social-links {
+          justify-content: center;
+        }
+
+        .code-container {
+          flex-direction: column;
+        }
+
+        .line-numbers {
+            display: none;
+          /*border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        text-align: center;
+        padding: 5px; */
+        }
+      }
+
+      /* Typing animation */
+      .typing-anim {
+        overflow: hidden;
+        border-right: 2px solid var(--accent-color);
+        white-space: nowrap;
+        margin: 0 auto;
+        animation:
+          typing 3.5s steps(40, end),
+          blink-caret 0.75s step-end infinite;
+      }
+
+      @keyframes typing {
+        from {
+          width: 0;
+        }
+        to {
+          width: 100%;
+        }
+      }
+
+      @keyframes blink-caret {
+        from,
+        to {
+          border-color: transparent;
+        }
+        50% {
+          border-color: var(--accent-color);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ide-header">
+      <div class="controls">
+        <span class="close"></span>
+        <span class="minimize"></span>
+        <span class="maximize"></span>
+      </div>
+      <div class="file-name">ibrahim_portfolio.jsx</div>
+    </div>
+
+    <div class="ide-tabs">
+      <div class="ide-tab active" data-tab="home">Home.jsx</div>
+      <div class="ide-tab" data-tab="about">About.jsx</div>
+      <div class="ide-tab" data-tab="projects">Projects.jsx</div>
+      <div class="ide-tab" data-tab="contact">Contact.jsx</div>
+    </div>
+
+    <div class="main-container">
+      <div class="ide-sidebar">
+        <div class="icon-btn">
+          <i class="fas fa-file-code"></i>
+        </div>
+        <div class="icon-btn">
+          <i class="fas fa-search"></i>
+        </div>
+        <div class="icon-btn">
+          <i class="fas fa-code-branch"></i>
+        </div>
+        <div class="icon-btn">
+          <i class="fas fa-bug"></i>
+        </div>
+        <div class="icon-btn">
+          <i class="fas fa-cog"></i>
+        </div>
+      </div>
+
+      <div class="code-container">
+        <div class="line-numbers">
+          <div>1</div>
+          <div>2</div>
+          <div>3</div>
+          <div>4</div>
+          <div>5</div>
+          <div>6</div>
+          <div>7</div>
+          <div>8</div>
+          <div>9</div>
+          <div>10</div>
+          <div>11</div>
+          <div>12</div>
+          <div>13</div>
+          <div>14</div>
+          <div>15</div>
+          <div>16</div>
+          <div>17</div>
+          <div>18</div>
+          <div>19</div>
+          <div>20</div>
+          <div>21</div>
+          <div>22</div>
+          <div>23</div>
+          <div>24</div>
+          <div>25</div>
+          <div>26</div>
+          <div>27</div>
+          <div>28</div>
+          <div>29</div>
+          <div>30</div>
+        </div>
+
+        <div class="code-content">
+          <!-- Home Section -->
+          <div class="content-section active" id="home-section">
+            <span class="code-line"
+              ><span class="keyword">import</span> React, { useState, useEffect
+              } <span class="keyword">from</span>
+              <span class="string">'react'</span>;</span
+            >
+            <span class="code-line"
+              ><span class="comment"
+                >// Portfolio Component for Ibrahim Wabwire Hamisi</span
+              ></span
+            >
+            <span class="code-line"
+              ><span class="keyword">const</span>
+              <span class="function">Home</span> = () => {</span
+            >
+
+            <div class="section">
+              <div class="section-title">
+                <span class="code-line typing-anim"
+                  ><span class="comment">// Introduction Section</span></span
+                >
+              </div>
+
+              <div class="intro-container">
+                <img
+                  src="./imgs/20240405_104720.webp"
+                  alt="Ibrahim Wabwire Hamisi, full stack web developer"
+                  class="profile-img"
+                />
+
+                <div>
+                  <span class="code-line"
+                    ><span class="keyword">const</span>
+                    <span class="variable">name</span> =
+                    <span class="string">"Ibrahim Wabwire Hamisi"</span>;</span
+                  >
+                  <h1 style="margin: 10px 0; color: var(--function-color)">
+                    Hello, I'm
+                    <span style="color: var(--accent-color)"
+                      >Ibrahim Wabwire Hamisi</span
+                    >
+                  </h1>
+                  <span class="code-line"
+                    ><span class="keyword">const</span>
+                    <span class="variable">role</span> =
+                    <span class="string">"Full Stack Web Developer"</span
+                    >;</span
+                  >
+                  <p>
+                    I build responsive, API-driven web applications with
+                    Laravel, PHP, JavaScript, jQuery, React, and MySQL.
+                  </p>
+                  <div class="social-links">
+                    <a
+                      href="https://github.com/Wabwi"
+                      class="social-icon"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="GitHub profile"
+                      ><i class="fab fa-github"></i
+                    ></a>
+                    <a
+                      href="https://www.linkedin.com/in/wabwi"
+                      class="social-icon"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="LinkedIn profile"
+                      ><i class="fab fa-linkedin"></i
+                    ></a>
+                    <a
+                      href="https://x.com/wabwi2"
+                      class="social-icon"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="X profile"
+                      ><i class="fab fa-x-twitter"></i
+                    ></a>
+                  </div>
+                  <a href="#contact-section" class="btn" id="contact-me-btn">Contact Me</a>
+                  <a
+                    href="./docs/Ibrahim_Wabwire_Hamisi_CV_052026.pdf"
+                    class="btn secondary"
+                    id="download-cv"
+                    download="Ibrahim_Wabwire_Hamisi_CV.pdf"
+                    ><i class="fas fa-download download-icon"></i>Download CV</a
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="section">
+              <div class="section-title">
+                <span class="code-line"
+                  ><span class="comment">// Personal Info Object</span></span
+                >
+              </div>
+
+              <span class="code-line"
+                ><span class="keyword">const</span>
+                <span class="variable">personalInfo</span> = {</span
+              >
+              <span class="code-line">
+                <span class="variable">name</span>:
+                <span class="string">"Ibrahim Wabwire Hamisi"</span>,</span
+              >
+              <span class="code-line">
+                <span class="variable">degree</span>:
+                <span class="string"
+                  >"Bachelor of Science Applied Computer Science"</span
+                >,</span
+              >
+              <span class="code-line">
+                <span class="variable">experience</span>:
+                <span class="string">"4+ Years"</span>,</span
+              >
+              <span class="code-line">
+                <span class="variable">phone</span>:
+                <span class="string">"+254 799 175 569"</span>,</span
+              >
+              <span class="code-line">
+                <span class="variable">email</span>:
+                <span class="string">"wabwiibraim@gmail.com"</span>,</span
+              >
+              <span class="code-line">
+                <span class="variable">address</span>:
+                <span class="string">"Nairobi, Kenya"</span>,</span
+              >
+              <span class="code-line">
+                <span class="variable">freelance</span>:
+                <span class="string">"Available"</span></span
+              >
+              <span class="code-line">};</span>
+
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                  gap: 20px;
+                  margin-top: 20px;
+                "
+              >
+                <div>
+                  <span class="code-line"
+                    ><span class="function">getContactInfo</span>(<span
+                      class="string"
+                      >"Email"</span
+                    >);</span
+                  >
+                  <p>
+                    <strong style="color: var(--keyword-color)">Email:</strong>
+                    <a
+                      href="mailto:wabwiibraim@gmail.com"
+                      style="color: var(--string-color); text-decoration: none"
+                      >wabwiibraim@gmail.com</a
+                    >
+                  </p>
+                </div>
+                <div>
+                  <span class="code-line"
+                    ><span class="function">getContactInfo</span>(<span
+                      class="string"
+                      >"Phone"</span
+                    >);</span
+                  >
+                  <p>
+                    <strong style="color: var(--keyword-color)">Phone:</strong>
+                    <a
+                      href="tel:+254799175569"
+                      style="color: var(--string-color); text-decoration: none"
+                      >+254 799 175 569</a
+                    >
+                  </p>
+                </div>
+                <div>
+                  <span class="code-line"
+                    ><span class="function">getContactInfo</span>(<span
+                      class="string"
+                      >"Location"</span
+                    >);</span
+                  >
+                  <p>
+                    <strong style="color: var(--keyword-color)"
+                      >Location:</strong
+                    >
+                    <span style="color: var(--string-color)"
+                      >Nairobi, Kenya</span
+                    >
+                  </p>
+                </div>
+                <div>
+                  <span class="code-line"
+                    ><span class="function">getContactInfo</span>(<span
+                      class="string"
+                      >"Degree"</span
+                    >);</span
+                  >
+                  <p>
+                    <strong style="color: var(--keyword-color)">Degree:</strong>
+                    <span style="color: var(--string-color)"
+                      >BSc Applied Computer Science</span
+                    >
+                  </p>
+                </div>
+                <div>
+                  <span class="code-line"
+                    ><span class="function">getContactInfo</span>(<span
+                      class="string"
+                      >"Experience"</span
+                    >);</span
+                  >
+                  <p>
+                    <strong style="color: var(--keyword-color)"
+                      >Experience:</strong
+                    >
+                    <span style="color: var(--string-color)">4+ Years</span>
+                  </p>
+                </div>
+                <div>
+                  <span class="code-line"
+                    ><span class="function">getContactInfo</span>(<span
+                      class="string"
+                      >"Freelance"</span
+                    >);</span
+                  >
+                  <p>
+                    <strong style="color: var(--keyword-color)"
+                      >Freelance:</strong
+                    >
+                    <span style="color: var(--string-color)">Available</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="section">
+              <div class="section-title">
+                <span class="code-line typing-anim"
+                  ><span class="comment">// Skills Array</span></span
+                >
+              </div>
+
+              <span class="code-line"
+                ><span class="keyword">const</span>
+                <span class="variable">skills</span> = [</span
+              >
+              <span class="code-line">
+                <span class="string">"Laravel"</span>,</span
+              >
+              <span class="code-line">
+                <span class="string">"JavaScript"</span>,</span
+              >
+              <span class="code-line">
+                <span class="string">"jQuery"</span>,</span
+              >
+              <span class="code-line">
+                <span class="string">"PHP"</span>,</span
+              >
+              <span class="code-line"> <span class="string">"CSS"</span>,</span>
+              <span class="code-line">
+                <span class="string">"MySQL"</span>,</span
+              >
+              <span class="code-line"> <span class="string">"REST APIs"</span></span>
+              <span class="code-line">];</span>
+
+              <div class="skills-container">
+                <div class="skill-tag">Laravel</div>
+                <div class="skill-tag">PHP</div>
+                <div class="skill-tag">JavaScript</div>
+                <div class="skill-tag">jQuery</div>
+                <div class="skill-tag">HTML5</div>
+                <div class="skill-tag">CSS</div>
+                <div class="skill-tag">ReactJS</div>
+                <div class="skill-tag">MySQL</div>
+                <div class="skill-tag">Git</div>
+                <div class="skill-tag">RESTful APIs</div>
+                <div class="skill-tag">Responsive Design</div>
+                <div class="skill-tag">UI/UX</div>
+                <div class="skill-tag">Database Design</div>
+                <div class="skill-tag">Debugging</div>
+              </div>
+            </div>
+
+            <span class="code-line">
+              <span class="keyword">return</span> (</span
+            >
+            <span class="code-line">
+              <span class="variable">&lt;div&gt;</span>{<span class="comment"
+                >/* Home content rendered here */</span
+              >}<span class="variable">&lt;/div&gt;</span></span
+            >
+            <span class="code-line"> );</span>
+            <span class="code-line">};</span>
+
+            <span class="code-line"
+              ><span class="keyword">export default</span> Home;</span
+            >
+          </div>
+
+          <!-- About Section -->
+          <div class="content-section" id="about-section">
+            <span class="code-line"
+              ><span class="keyword">import</span> React
+              <span class="keyword">from</span>
+              <span class="string">'react'</span>;</span
+            >
+            <span class="code-line"
+              ><span class="comment">// About Component</span></span
+            >
+            <span class="code-line"
+              ><span class="keyword">const</span>
+              <span class="function">About</span> = () => {</span
+            >
+
+            <div class="section">
+              <div class="section-title">
+                <span class="code-line typing-anim"
+                  ><span class="comment">// About Me Section</span></span
+                >
+              </div>
+
+              <div class="about-content">
+                <h2 style="color: var(--function-color)">
+                  About <span style="color: var(--accent-color)">Me</span>
+                </h2>
+                <p style="margin-top: 15px">
+                  I am a Full Stack Web Developer with 4+ years of experience
+                  building robust, scalable web applications. I work across
+                  Laravel, PHP, JavaScript, jQuery, ReactJS, MySQL, REST APIs,
+                  and responsive interfaces to deliver practical systems that
+                  are clean, maintainable, and easy to use.
+                </p>
+
+                <div style="margin-top: 30px">
+                  <h3 style="color: var(--keyword-color)">My Approach</h3>
+                  <span class="code-line"
+                    ><span class="keyword">const</span>
+                    <span class="function">developmentProcess</span> = () =>
+                    {</span
+                  >
+                  <ol style="margin-left: 25px; margin-top: 15px">
+                    <li>Understand client requirements thoroughly</li>
+                    <li>Create detailed technical specifications</li>
+                    <li>Develop clean, efficient, and maintainable code</li>
+                    <li>Implement comprehensive testing strategies</li>
+                    <li>Deploy with minimal downtime</li>
+                    <li>Provide ongoing support and maintenance</li>
+                  </ol>
+                  <span class="code-line">};</span>
+                </div>
+
+                <div style="margin-top: 30px">
+                  <h3 style="color: var(--keyword-color)">Education</h3>
+                  <span class="code-line"
+                    ><span class="keyword">const</span>
+                    <span class="variable">education</span> = {</span
+                  >
+                  <div style="margin-left: 25px; margin-top: 15px">
+                    <h4 style="color: var(--string-color)">
+                      Bachelor of Science in Applied Computer Science
+                    </h4>
+                    <p>
+                      Focused on software development principles, algorithms,
+                      and modern programming practices.
+                    </p>
+                  </div>
+                  <span class="code-line">};</span>
+                </div>
+              </div>
+            </div>
+
+            <span class="code-line">
+              <span class="keyword">return</span> (</span
+            >
+            <span class="code-line">
+              <span class="variable">&lt;div&gt;</span>{<span class="comment"
+                >/* About content rendered here */</span
+              >}<span class="variable">&lt;/div&gt;</span></span
+            >
+            <span class="code-line"> );</span>
+            <span class="code-line">};</span>
+
+            <span class="code-line"
+              ><span class="keyword">export default</span> About;</span
+            >
+          </div>
+
+          <!-- Projects Section -->
+          <div class="content-section" id="projects-section">
+            <span class="code-line"
+              ><span class="keyword">import</span> React
+              <span class="keyword">from</span>
+              <span class="string">'react'</span>;</span
+            >
+            <span class="code-line"
+              ><span class="comment">// Projects Component</span></span
+            >
+            <span class="code-line"
+              ><span class="keyword">const</span>
+              <span class="function">Projects</span> = () => {</span
+            >
+
+            <div class="section">
+              <div class="section-title">
+                <span class="code-line typing-anim"
+                  ><span class="comment">// My Projects</span></span
+                >
+              </div>
+
+              <h2 style="color: var(--function-color)">
+                Featured
+                <span style="color: var(--accent-color)">Projects</span>
+              </h2>
+              <p style="margin-top: 10px">
+                Here are some of my recent projects that showcase my skills and
+                expertise.
+              </p>
+
+              <span class="code-line"
+                ><span class="keyword">const</span>
+                <span class="variable">projects</span> = [</span
+              >
+
+              <div class="projects-grid">
+                <div class="project-card">
+                  <h3>E-Commerce Platform</h3>
+                  <p>
+                    A full-featured online store with product management,
+                    payment processing, and order tracking.
+                  </p>
+                  <div style="margin-top: 15px">
+                    <span class="skill-tag">Laravel</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">MySQL</span>
+                  </div>
+                </div>
+
+                <div class="project-card">
+                  <h3>CRM System</h3>
+                  <p>
+                    Custom customer relationship management system with lead
+                    tracking and reporting features.
+                  </p>
+                  <div style="margin-top: 15px">
+                    <span class="skill-tag">ReactJS</span>
+                    <span class="skill-tag">PHP</span>
+                    <span class="skill-tag">RESTful APIs</span>
+                  </div>
+                </div>
+
+                <div class="project-card">
+                  <h3>Portfolio Website</h3>
+                  <p>
+                    Responsive personal portfolio with custom animations and
+                    IDE-inspired design.
+                  </p>
+                  <div style="margin-top: 15px">
+                    <span class="skill-tag">HTML5</span>
+                    <span class="skill-tag">CSS</span>
+                    <span class="skill-tag">JavaScript</span>
+                  </div>
+                </div>
+
+                <div class="project-card">
+                  <h3>Content Management System</h3>
+                  <p>
+                    Custom CMS for a media company with editorial workflow and
+                    asset management.
+                  </p>
+                  <div style="margin-top: 15px">
+                    <span class="skill-tag">Laravel</span>
+                    <span class="skill-tag">jQuery</span>
+                    <span class="skill-tag">MySQL</span>
+                  </div>
+                </div>
+              </div>
+
+              <span class="code-line">];</span>
+            </div>
+
+            <span class="code-line">
+              <span class="keyword">return</span> (</span
+            >
+            <span class="code-line">
+              <span class="variable">&lt;div&gt;</span>{<span class="comment"
+                >/* Projects content rendered here */</span
+              >}<span class="variable">&lt;/div&gt;</span></span
+            >
+            <span class="code-line"> );</span>
+            <span class="code-line">};</span>
+
+            <span class="code-line"
+              ><span class="keyword">export default</span> Projects;</span
+            >
+          </div>
+
+          <!-- Contact Section -->
+          <div class="content-section" id="contact-section">
+            <span class="code-line"
+              ><span class="keyword">import</span> React
+              <span class="keyword">from</span>
+              <span class="string">'react'</span>;</span
+            >
+            <span class="code-line"
+              ><span class="comment">// Contact Component</span></span
+            >
+            <span class="code-line"
+              ><span class="keyword">const</span>
+              <span class="function">Contact</span> = () => {</span
+            >
+
+            <div class="section">
+              <div class="section-title">
+                <span class="code-line typing-anim"
+                  ><span class="comment">// Contact Me</span></span
+                >
+              </div>
+
+              <div class="contact-form">
+                <form id="contact-form" action="contact.php" method="post">
+                  <div class="form-group">
+                    <label for="contact-name">Name</label>
+                    <input
+                      type="text"
+                      id="contact-name"
+                      name="name"
+                      class="form-control"
+                      placeholder="Your Name"
+                      autocomplete="name"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="contact-email">Email</label>
+                    <input
+                      type="email"
+                      id="contact-email"
+                      name="email"
+                      class="form-control"
+                      placeholder="Your Email"
+                      autocomplete="email"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="contact-message">Message</label>
+                    <textarea
+                      id="contact-message"
+                      name="message"
+                      class="form-control"
+                      placeholder="Your Message"
+                      required
+                    ></textarea>
+                  </div>
+                  <button type="submit" class="btn" id="contact-submit">
+                    Send Message
+                  </button>
+                  <div
+                    class="form-status"
+                    id="contact-status"
+                    role="status"
+                    aria-live="polite"
+                  ></div>
+                </form>
+              </div>
+            </div>
+
+            <span class="code-line">
+              <span class="keyword">return</span> (</span
+            >
+            <span class="code-line">
+              <span class="variable">&lt;div&gt;</span>{<span class="comment"
+                >/* Contact content rendered here */</span
+              >}<span class="variable">&lt;/div&gt;</span></span
+            >
+            <span class="code-line"> );</span>
+            <span class="code-line">};</span>
+
+            <span class="code-line"
+              ><span class="keyword">export default</span> Contact;</span
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-bar">
+      <span>&copy; 2026 Ibrahim Wabwire Hamisi</span>
+      <span>Full Stack Developer</span>
+    </div>
+
+    <div
+      class="message-modal"
+      id="message-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="message-modal-title"
+      aria-describedby="message-modal-text"
+    >
+      <div class="message-modal-dialog">
+        <div class="message-modal-icon" id="message-modal-icon">
+          <i class="fas fa-check"></i>
+        </div>
+        <h3 class="message-modal-title" id="message-modal-title">Message Sent</h3>
+        <p class="message-modal-text" id="message-modal-text"></p>
+        <button type="button" class="btn message-modal-close" id="message-modal-close">
+          Close
+        </button>
+      </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const tabs = document.querySelectorAll(".ide-tab");
+        const sections = document.querySelectorAll(".content-section");
+        const activateTab = (tabName) => {
+          tabs.forEach((t) => t.classList.remove("active"));
+          sections.forEach((section) => section.classList.remove("active"));
+
+          const tab = document.querySelector(`[data-tab="${tabName}"]`);
+          const activeSection = document.getElementById(tabName + "-section");
+
+          if (tab) {
+            tab.classList.add("active");
+          }
+
+          if (activeSection) {
+            activeSection.classList.add("active");
+          }
+        };
+
+        tabs.forEach((tab) => {
+          tab.addEventListener("click", () => {
+            activateTab(tab.getAttribute("data-tab"));
+          });
+        });
+
+        const contactButton = document.getElementById("contact-me-btn");
+
+        if (contactButton) {
+          contactButton.addEventListener("click", function (event) {
+            event.preventDefault();
+            activateTab("contact");
+            document.getElementById("contact-name")?.focus();
+          });
+        }
+
+        const downloadButton = document.getElementById("download-cv");
+
+        if (downloadButton) {
+          downloadButton.addEventListener("click", function () {
+            downloadButton.classList.add("downloading");
+            window.setTimeout(() => {
+              downloadButton.classList.remove("downloading");
+            }, 1800);
+          });
+        }
+      });
+
+      $(function () {
+        const $form = $("#contact-form");
+        const $status = $("#contact-status");
+        const $submit = $("#contact-submit");
+        const $modal = $("#message-modal");
+        const $modalTitle = $("#message-modal-title");
+        const $modalText = $("#message-modal-text");
+        const $modalIcon = $("#message-modal-icon i");
+
+        const showMessageModal = function (type, message) {
+          const isSuccess = type === "success";
+
+          $modal.removeClass("success error").addClass(type);
+          $modalTitle.text(isSuccess ? "Message Sent" : "Message Not Sent");
+          $modalText.text(message);
+          $modalIcon
+            .removeClass("fa-check fa-triangle-exclamation")
+            .addClass(isSuccess ? "fa-check" : "fa-triangle-exclamation");
+          $modal.addClass("is-open");
+          $("#message-modal-close").trigger("focus");
+        };
+
+        const hideMessageModal = function () {
+          $modal.removeClass("is-open");
+        };
+
+        $("#message-modal-close").on("click", hideMessageModal);
+
+        $modal.on("click", function (event) {
+          if (event.target === this) {
+            hideMessageModal();
+          }
+        });
+
+        $(document).on("keydown", function (event) {
+          if (event.key === "Escape") {
+            hideMessageModal();
+          }
+        });
+
+        $form.on("submit", function (event) {
+          event.preventDefault();
+
+          $status.removeClass("success error").hide().text("");
+          $submit.addClass("is-loading").prop("disabled", true).text("Sending...");
+
+          $.ajax({
+            url: new URL($form.attr("action"), window.location.href).href,
+            type: "POST",
+            method: "POST",
+            data: $form.serialize(),
+            dataType: "json",
+            cache: false,
+          })
+            .done(function (response) {
+              const type = response.success ? "success" : "error";
+              const message = response.message || "Message sent.";
+
+              showMessageModal(type, message);
+
+              if (response.success) {
+                $form[0].reset();
+              }
+            })
+            .fail(function (xhr) {
+              const response = xhr.responseJSON || {};
+              showMessageModal(
+                "error",
+                response.message ||
+                  "Message could not be sent right now. Please try again later."
+              );
+            })
+            .always(function () {
+              $submit.removeClass("is-loading").prop("disabled", false).text("Send Message");
+            });
+        });
+      });
+    </script>
+  </body>
+</html>
